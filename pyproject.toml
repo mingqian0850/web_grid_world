@@ -1,0 +1,6 @@
+[project]
+name = "web-grid-world"
+version = "0.1.0"
+description = "A small interactive Grid World web app served by Python."
+requires-python = ">=3.10"
+dependencies = []

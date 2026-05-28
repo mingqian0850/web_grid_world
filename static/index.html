@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Grid World Dataset Collector</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel" aria-labelledby="title">
+        <h1 id="title">Grid World Dataset Collector</h1>
+        <p class="hint">使用方向键控制 agent，录制 visual world model 需要的 PNG visual transition 数据。</p>
+
+        <form id="size-form" class="controls">
+          <label>
+            宽度 w
+            <input id="width-input" type="number" min="1" max="30" value="8" />
+          </label>
+          <label>
+            高度 h
+            <input id="height-input" type="number" min="1" max="30" value="8" />
+          </label>
+          <button type="submit">Apply Grid Size</button>
+        </form>
+
+        <div class="record-controls">
+          <button id="start-recording" type="button">Start Recording</button>
+          <button id="stop-recording" type="button" disabled>Stop Recording</button>
+          <button id="reset-episode" type="button">Reset Episode</button>
+          <button id="download-dataset" type="button">Download Dataset ZIP</button>
+          <button id="clear-dataset" type="button">Clear Dataset</button>
+        </div>
+
+        <form id="random-form" class="controls random-controls">
+          <label>
+            random episodes
+            <input id="random-episodes" type="number" min="1" max="1000" value="100" />
+          </label>
+          <label>
+            steps / episode
+            <input id="random-steps" type="number" min="1" max="1000" value="50" />
+          </label>
+          <label class="checkbox-label">
+            <input id="random-start" type="checkbox" checked />
+            random start
+          </label>
+          <button id="start-random" type="button">Random Policy Recording</button>
+          <button id="stop-random" type="button" disabled>Stop Random Policy</button>
+          <button id="collect-boundary" type="button">Collect Boundary Data</button>
+        </form>
+
+        <dl class="state-panel" aria-live="polite">
+          <div>
+            <dt>current state</dt>
+            <dd id="current-state">[0, 0]</dd>
+          </div>
+          <div>
+            <dt>last action</dt>
+            <dd id="last-action">none</dd>
+          </div>
+          <div>
+            <dt>episode id</dt>
+            <dd id="episode-id">0</dd>
+          </div>
+          <div>
+            <dt>step id</dt>
+            <dd id="step-id">0</dd>
+          </div>
+          <div>
+            <dt>transitions</dt>
+            <dd id="transition-count">0</dd>
+          </div>
+          <div>
+            <dt>saved frames</dt>
+            <dd id="frame-count">0</dd>
+          </div>
+          <div>
+            <dt>recording</dt>
+            <dd id="recording-status">off</dd>
+          </div>
+          <div>
+            <dt>random policy</dt>
+            <dd id="random-status">off</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="world-wrapper" aria-label="Grid world game area">
+        <canvas id="grid-canvas" class="grid-canvas" tabindex="0" aria-label="Grid World canvas"></canvas>
+        <section class="recent-panel" aria-labelledby="recent-title">
+          <h2 id="recent-title">最近 5 条 transition</h2>
+          <ol id="recent-transitions"></ol>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
